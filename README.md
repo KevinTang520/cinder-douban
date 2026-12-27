@@ -6,7 +6,11 @@
 https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/repo.json
 ```
 
-## 为书架上的书搜索元数据
+## 一次导入，联合搜索中文元数据
+
+[联合搜索服务和部署说明](metadata/README.md) · 在同一次搜索中查询微信读书与豆瓣。部署后只需导入服务的 /metadata.json 地址。请勿将源码地址用于导入。
+
+## 单独导入元数据源
 
 在 Settings → Metadata Sources → Add → From URL 中分别导入以下配置。只想装一个时，建议先装微信读书。上面的 repo.json 用于 Extensions，不能代替这一步。
 

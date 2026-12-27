@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+
+[[edge_functions]]
+  function = "books"
+  path = "/metadata.json"
+
+[[edge_functions]]
+  function = "books"
+  path = "/search"

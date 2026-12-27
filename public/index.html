@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinder 中文书籍元数据</title>
+<style>
+body{max-width:36rem;margin:12vh auto;padding:0 1.25rem;background:#faf8f2;color:#233e39;font:17px/1.8 system-ui}small{letter-spacing:.12em}h1{font-size:1.7rem;line-height:1.35}button{font:inherit;background:#12574b;color:white;border:none;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}a{color:#12574b;overflow-wrap:anywhere}section{padding:1rem 0;border-block:1px solid #b9c8bf}footer{font-size:.88rem;margin-top:2rem}
+</style>
+<main><small>CINDER · METADATA</small><h1>微信读书 + 豆瓣读书</h1>
+<p>复制下面的地址，在 Cinder 中打开 Settings → Metadata Sources → Add → From URL，粘贴并导入一次。</p>
+<section><a href="/metadata.json" id="link">元数据配置</a><p><button>复制导入链接</button></p></section>
+<footer>书名会通过此服务发送到两个站点。匹配结果可能包含不同版本，请核对作者和卷次。<p><a href="https://github.com/KevinTang520/cinder-douban">在 GitHub 查看源码</a></p></footer></main>
+<script>
+const link=document.querySelector("#link");
+link.textContent=link.href;
+document.querySelector("button").onclick=async function(){
+  try{await navigator.clipboard.writeText(link.href);this.textContent="已复制"}
+  catch{this.textContent="请长按上方链接复制"}
+};
+</script></html>
