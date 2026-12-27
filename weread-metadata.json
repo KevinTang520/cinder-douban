@@ -1,0 +1,32 @@
+{
+  "id": "weread-metadata",
+  "name": "微信读书 · 中文元数据",
+  "version": "1.0.0",
+  "description": "通过微信读书搜索书名，获取作者、封面、简介和出版社。",
+  "icon": "library-outline",
+  "capabilities": {
+    "search": true,
+    "discover": false
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "https://weread.qq.com/web/search/global?keyword={QUERY}",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "timeout": 15000
+    },
+    "response": {
+      "type": "json",
+      "resultsPath": "books",
+      "mapping": {
+        "title": "bookInfo.title",
+        "author": "bookInfo.author",
+        "cover": "bookInfo.cover",
+        "description": "bookInfo.intro",
+        "publisher": "bookInfo.publisher"
+      }
+    }
+  }
+}

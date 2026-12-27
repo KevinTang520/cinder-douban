@@ -6,6 +6,20 @@
 https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/repo.json
 ```
 
+## 为书架上的书搜索元数据
+
+在 Settings → Metadata Sources → Add → From URL 中分别导入以下配置。只想装一个时，建议先装微信读书。上面的 repo.json 用于 Extensions，不能代替这一步。
+
+**微信读书** 可返回书名、作者、封面、简介和出版社。每本书可用的字段有所不同。
+
+https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/weread-metadata.json
+
+**豆瓣读书** 可按书名匹配作者和出版年份，范围不限于 Top 250。豆瓣封面直连测试遇到访问限制，因此此配置不覆盖封面。
+
+https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/douban-metadata.json
+
+在书籍的 Metadata 搜索中输入书名，按作者、卷次和版本选择匹配项。搜索词会直接发送至选用的站点。无需提供登录信息。以上配置依赖站点的搜索接口，收录范围和可用性可能变化。
+
 ## LINE WEBTOON 繁中
 
 在漫画搜索中选择此源，建议用繁体中文原名，例如「神之塔」。点进作品查看目录，选择一话即可加载漫画图片。目录来自[繁中站](https://www.webtoons.com/zh-hant/)阅读器中的选集菜单。长篇作品首次加载目录可能稍慢。

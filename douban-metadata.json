@@ -1,0 +1,30 @@
+{
+  "id": "douban-metadata",
+  "name": "豆瓣读书 · 中文元数据",
+  "version": "1.0.0",
+  "description": "通过豆瓣读书搜索建议匹配书名、作者和出版年份。",
+  "icon": "library-outline",
+  "capabilities": {
+    "search": true,
+    "discover": false
+  },
+  "search": {
+    "request": {
+      "method": "GET",
+      "url": "https://book.douban.com/j/subject_suggest?q={QUERY}",
+      "headers": {
+        "Accept": "application/json"
+      },
+      "timeout": 15000
+    },
+    "response": {
+      "type": "json",
+      "resultsPath": ".",
+      "mapping": {
+        "title": "title",
+        "author": "author_name",
+        "publishedYear": "year"
+      }
+    }
+  }
+}
