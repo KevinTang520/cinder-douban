@@ -1,5 +1,5 @@
 {
-  "name": "中文书榜、漫画与网文",
+  "name": "中文电子书、书榜、漫画与网文",
   "author": "KevinTang520",
   "extensions": [
     {
@@ -46,6 +46,22 @@
         "webFiction"
       ],
       "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/jinjiang.js",
+      "minCinderVersion": "2.0.0"
+    },
+    {
+      "id": "chinese-open-ebooks",
+      "name": "中文电子书 · 开放书库",
+      "version": "1.0.0",
+      "description": "按书名查找 Project Gutenberg 中文 EPUB 和维基共享资源 PDF 书影。",
+      "author": "KevinTang520",
+      "language": "中文",
+      "icon": "download-outline",
+      "contentType": "books",
+      "contentTypes": [
+        "ebook"
+      ],
+      "excludeFromDefaultMetadataProviders": true,
+      "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/chinese-ebooks.js",
       "minCinderVersion": "2.0.0"
     }
   ]

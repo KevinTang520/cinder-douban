@@ -6,6 +6,15 @@
 https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/repo.json
 ```
 
+## 中文电子书 · 开放书库
+
+在 Extensions 中刷新本仓库，单独安装并启用「中文电子书 · 开放书库」。打开 Metadata 搜到的书籍详情，选择 Search Downloads，查看此源返回的 EPUB 和 PDF。也可在扩展里手动输入书名，例如「红楼梦」「西游记」「三国演义」「呐喊」。若书名含出版社、作者或副标题，试试只保留主书名。
+
+- **EPUB** 使用 [Project Gutenberg 书目](https://www.gutenberg.org/ebooks/offline_catalogs.html)的 435 条中文文本记录，包含分卷和不同版本。搜索索引内置在脚本中，简体检索名借助 OpenCC 生成。选择下载后才从原站书页解析当前 EPUB 地址。正文可能是繁体，书目随扩展版本更新。
+- **PDF** 使用[维基共享资源](https://commons.wikimedia.org/)实时检索文件名，返回原始 PDF。优先核对版本、分册和大小，有些扫描本只含一卷。书名可能匹配同名书或相关资料，搜索结果不保证与元数据所选 ISBN 或版次一致。
+- 搜索词会发往维基共享资源。无需注册或自建服务。以公开提供的古典作品为主，无法保证找到现代出版书、网文或特定版本。请按所在地规则与原站许可使用。
+- 本地模拟 Cinder 测试命令为 `node --test test-books.cjs`。使用真实书名联网检索时，可在 PowerShell 中先运行 `$env:LIVE="1"`。未在手机端实测。
+
 ## 一次导入，联合搜索中文元数据
 
 [联合搜索服务和部署说明](metadata/README.md) · 在同一次搜索中查询微信读书与豆瓣。部署后只需导入服务的 /metadata.json 地址。请勿将源码地址用于导入。
@@ -40,7 +49,7 @@ https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/douban-metadat
 
 ## 可用性和更新
 
-三个扩展均为非官方项目。搜索词会发送至对应站点。阅读时从原站加载公开内容，仓库不含漫画图片或小说正文。若遇到验证、付费或访问限制，请到原站查看。已使用真实网页和模拟 Cinder 接口进行测试，尚未在手机端验证。
+四个扩展均为非官方项目。搜索词会发送至对应站点。阅读时从原站加载公开内容，仓库不含漫画图片或小说正文。若遇到验证、付费或访问限制，请到原站查看。已使用真实网页和模拟 Cinder 接口进行测试，尚未在手机端验证。
 
 修改脚本时同步递增脚本及 repo.json 中对应的版本号，推送至 main 后可在 Cinder 的 Updates 中检查更新。
 
