@@ -1,12 +1,27 @@
 // Chinese entries from the Project Gutenberg machine-readable catalog.
 // Each row is [ebook number, original title, simplified search alias, author].
 var ChineseBooks = {
-  id:"chinese-open-ebooks", name:"中文电子书 · 开放书库", version:"1.0.0",
+  id:"chinese-open-ebooks", name:"中文电子书 · 开放书库", version:"1.1.0",
   icon:"download-outline", language:"中文", contentType:"books", contentTypes:["ebook"],
-  description:"按书名查找 Project Gutenberg 中文 EPUB 和维基共享资源 PDF 书影。",
+  description:"中文公版书、维基共享资源 PDF 书影和作者项目公开发行的现代中文电子书。",
   excludeFromDefaultMetadataProviders:true, debridSupport:"none",
   capabilities:{search:true,searchDownloads:true,download:true,resolve:true,resolveOnDownload:true,discover:false,manga:false},
   downloadResults:{limit:40,order:"source"},
+  modern:[
+    ["Hello 算法（简体中文 Python 版）","Krahets",["hello算法","hello algorithms","hello algo","hello演算法","krahets"],"https://github.com/krahets/hello-algo/releases/download/1.3.0/hello-algo_1.3.0_zh_python",["21.2 MB","15.4 MB"]],
+    ["Pro Git（中文版）","Scott Chacon、Ben Straub",["progit","精通git","git","scottchacon","benstraub"],"https://github.com/progit/progit2-zh/releases/download/2.1.81/progit",["13.3 MB","19.2 MB"]]
+  ],
+  modernBooks(q) {
+    var out=[],k=this.key(q);
+    for(var b of this.modern) {
+      if(!b[2].some(x=>k===this.key(x)||(this.key(x).length>3&&k.startsWith(this.key(x)))))continue;
+      for(var f of ["epub","pdf"])out.push({id:"open-"+this.key(b[2][0])+"-"+f,
+        title:b[0],author:b[1],source:this.name,contentType:"books",language:"zh",format:f,
+        url:b[3]+"."+f,size:b[4][f==="epub"?0:1],description:"作者项目公开发布的中文版本。"});
+    }
+    return out;
+  },
+
   catalog:[
     [4572,"粉妝樓1-10回","粉妆楼1-10回","罗贯中"],
     [4573,"粉妝樓11-20回","粉妆楼11-20回","罗贯中"],
@@ -510,6 +525,8 @@ var ChineseBooks = {
   async search(query,page) {
     var q=this.title(query),n=Math.max(1,Math.floor(Number(page)||1));
     if (!this.key(q) || n>30) return [];
+    var modern=n===1?this.modernBooks(q):[];
+    if (modern.length) return modern;
     var matches=this.matches(q),best=matches[0],term=q;
     if (best && best.score===0) term=best.r[1].split(/[,，]/)[0];
     else if (/^[^\s]+\s+[\u3400-\u9fff]{2,4}$/.test(q)) term=q.split(/\s/)[0];
@@ -525,6 +542,9 @@ var ChineseBooks = {
   async resolve(item) {
     var u=String(item && item.url || "");
     var name=String(item && item.title || "中文书籍").replace(/[<>:"/\\|?*\x00-\x1f]/g," ").slice(0,70).trim();
+    for (var row of this.modern) for (var ext of ["epub","pdf"]) {
+      if (u===row[3]+"."+ext) return {url:u,fileName:row[0]+"."+ext};
+    }
     if (this.validPdf(u)) return {url:u,fileName:name+".pdf"};
     var m=/^https:\/\/www\.gutenberg\.org\/ebooks\/(\d+)$/.exec(u);
     if (!m || !this.catalog.some(r=>String(r[0])===m[1])) throw Error("未识别的书籍链接");

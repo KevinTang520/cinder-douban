@@ -51,8 +51,8 @@
     {
       "id": "chinese-open-ebooks",
       "name": "中文电子书 · 开放书库",
-      "version": "1.0.0",
-      "description": "按书名查找 Project Gutenberg 中文 EPUB 和维基共享资源 PDF 书影。",
+      "version": "1.1.0",
+      "description": "中文公版书、维基共享资源 PDF 书影和作者项目公开发行的现代中文电子书。",
       "author": "KevinTang520",
       "language": "中文",
       "icon": "download-outline",
@@ -62,6 +62,22 @@
       ],
       "excludeFromDefaultMetadataProviders": true,
       "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/chinese-ebooks.js",
+      "minCinderVersion": "2.0.0"
+    },
+    {
+      "id": "zh-zlibrary-account",
+      "name": "Z-Library · 中文检索（实验版，需账号）",
+      "version": "0.1.0",
+      "description": "实验版。通过已授权的账号搜索中文 EPUB 与 PDF。需单独配置，未完成真实账号下载验证。",
+      "author": "KevinTang520",
+      "language": "中文",
+      "icon": "book-outline",
+      "contentType": "books",
+      "contentTypes": [
+        "ebook"
+      ],
+      "excludeFromDefaultMetadataProviders": true,
+      "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/zlibrary-zh.js",
       "minCinderVersion": "2.0.0"
     }
   ]
