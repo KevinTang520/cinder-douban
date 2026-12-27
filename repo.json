@@ -1,16 +1,52 @@
 {
-  "name": "中文书榜",
+  "name": "中文书榜、漫画与网文",
   "author": "KevinTang520",
-  "extensions": [{
-    "id": "douban-top250",
-    "name": "豆瓣读书 Top 250",
-    "author": "KevinTang520",
-    "version": "1.0.0",
-    "description": "按排名浏览豆瓣读书 Top 250，按书名或作者搜索首页与已缓存页面。仅提供书目信息。",
-    "language": "中文",
-    "icon": "library-outline",
-    "contentType": "books",
-    "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/douban.js",
-    "minCinderVersion": "2.0.0"
-  }]
+  "extensions": [
+    {
+      "id": "douban-top250",
+      "name": "豆瓣读书 Top 250",
+      "author": "KevinTang520",
+      "version": "1.0.0",
+      "description": "按排名浏览豆瓣读书 Top 250，按书名或作者搜索首页与已缓存页面。仅提供书目信息。",
+      "language": "中文",
+      "icon": "library-outline",
+      "contentType": "books",
+      "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/douban.js",
+      "minCinderVersion": "2.0.0"
+    },
+    {
+      "id": "line-webtoon-zh-hant",
+      "name": "LINE WEBTOON 繁中",
+      "version": "1.0.0",
+      "description": "搜索繁体中文漫画，浏览公开目录并在线阅读。",
+      "author": "KevinTang520",
+      "language": "繁體中文",
+      "icon": "images-outline",
+      "contentType": "manga",
+      "contentTypes": [
+        "manga",
+        "comic"
+      ],
+      "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/webtoon-tw.js",
+      "minCinderVersion": "2.0.0"
+    },
+    {
+      "id": "jjwxc-public",
+      "name": "晋江文学城 · 公开章节",
+      "version": "1.0.0",
+      "description": "按书名搜索晋江网文，浏览目录和阅读公开章节。",
+      "author": "KevinTang520",
+      "language": "简体中文",
+      "icon": "book-outline",
+      "contentType": "webnovel",
+      "contentTypes": [
+        "webnovel"
+      ],
+      "contentSubtypes": [
+        "webFiction"
+      ],
+      "scriptUrl": "https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/jinjiang.js",
+      "minCinderVersion": "2.0.0"
+    }
+  ]
 }

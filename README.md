@@ -1,19 +1,29 @@
-# 豆瓣读书 Top 250 · Cinder 扩展
+# Cinder 中文扩展
 
-在 Cinder 的 Extensions → + 添加以下仓库地址，选择「豆瓣读书 Top 250」安装。
+在 Cinder 的 Extensions → + 添加以下仓库地址。已添加过豆瓣书榜的用户可以刷新原仓库，在可用扩展中分别安装漫画和网文源。
 
 ```text
 https://raw.githubusercontent.com/KevinTang520/cinder-douban/main/repo.json
 ```
 
-在发现页浏览[豆瓣读书 Top 250](https://book.douban.com/top250)，每页 25 本。书目描述包含排名、评分、出版信息和豆瓣链接。仅提供书目，不提供书籍全文或下载。
+## LINE WEBTOON 繁中
 
-搜索按书名或作者匹配首页和过去 24 小时内浏览过的榜单页。浏览完十页后可搜索整榜。缓存过期后重新浏览即可刷新。排名变动可能导致不同时间缓存的页面间有重复或遗漏。
+在漫画搜索中选择此源，建议用繁体中文原名，例如「神之塔」。点进作品查看目录，选择一话即可加载漫画图片。目录来自[繁中站](https://www.webtoons.com/zh-hant/)阅读器中的选集菜单。长篇作品首次加载目录可能稍慢。
 
-若豆瓣要求验证或限制访问，请稍后再试。扩展不处理验证码。封面能否显示取决于图片服务器和客户端网络。
+## 晋江文学城 · 公开章节
 
-## 更新
+按书名关键词搜索，例如「修仙」，打开作品后选择公开章节。来源为[晋江手机版](https://m.jjwxc.net/)。只列出公开阅读链接，跳过 VIP 路径。部分作品有锁章、登录要求或区域限制。客户端可能先将所选章节构建为 EPUB 再打开阅读器。
 
-修改 douban.js 后同步递增脚本及 repo.json 中的版本号，推送至 main 分支。在 Cinder 的 Updates 中检查更新。
+网站使用 GB18030，扩展内置常用双字节映射表以处理搜索和正文。少数生僻字可能显示为替代字符。搜索词请使用常用简体汉字。
 
-本项目为非官方扩展。接口参考 [Cinder 文档](https://cinderreader.com/docs) 和 [社区扩展](https://github.com/TrexxyMon/Cinder-Extensions)。已使用真实榜单首尾页和模拟运行环境测试，尚未在手机端验证。
+## 豆瓣读书 Top 250
+
+在发现页浏览[豆瓣读书 Top 250](https://book.douban.com/top250)，每页 25 本。仅提供书目。搜索按书名或作者匹配首页和过去 24 小时内浏览过的榜单页，浏览完十页后可搜索整榜。页面缓存时间不同可能造成个别排名重复或遗漏。
+
+## 可用性和更新
+
+三个扩展均为非官方项目。搜索词会发送至对应站点。阅读时从原站加载公开内容，仓库不含漫画图片或小说正文。若遇到验证、付费或访问限制，请到原站查看。已使用真实网页和模拟 Cinder 接口进行测试，尚未在手机端验证。
+
+修改脚本时同步递增脚本及 repo.json 中对应的版本号，推送至 main 后可在 Cinder 的 Updates 中检查更新。
+
+接口参考 [Cinder 文档](https://cinderreader.com/docs)、[MangaDex](https://github.com/TrexxyMon/Cinder-Extensions/blob/main/mangadex.js)、[WEBTOON](https://github.com/TrexxyMon/Cinder-Extensions/blob/main/webtoons.js) 和 [NovelBin](https://github.com/TrexxyMon/Cinder-Extensions/blob/main/novelbin.js)。
